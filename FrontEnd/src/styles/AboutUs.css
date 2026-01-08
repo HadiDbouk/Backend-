@@ -1,0 +1,245 @@
+/* --- Global Variables and Base Styles --- */
+:root {
+  --primary-color: #cc0000;      /* Deep red */
+  --secondary-bg: #fef5f5;       /* Soft light red/pink */
+  --text-dark: #333333;
+  --text-gray: #777777;
+}
+
+.about-us-page {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background-color: #f8f8f8;
+  padding: 0 0 50px 0;
+}
+
+/* Generic section wrapper */
+.section-container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 20px;
+  text-align: center;
+}
+
+/* Shared title for sections like "What We Do" */
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 40px;
+  color: var(--text-dark);
+  font-style: italic;
+}
+
+/* --- 1. Intro Section --- */
+.restaurant-intro {
+  padding-top: 50px;
+}
+
+.intro-title {
+  font-size: 3rem;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+}
+
+.intro-title .highlight {
+  color: var(--primary-color);
+}
+
+.intro-description {
+  max-width: 800px;
+  margin: 0 auto 30px;
+  color: var(--text-gray);
+  font-size: 1.1rem;
+}
+
+/* Image block */
+.video-placeholder {
+  position: relative;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.video-placeholder img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* --- 2. "What We Do" – Feature Cards --- */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 10px;
+}
+
+.feature-card {
+  background-color: #ffffff;
+  padding: 30px 15px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: box-shadow 0.3s, transform 0.2s;
+}
+
+.feature-card:hover {
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+  transform: translateY(-3px);
+}
+
+.icon-wrapper {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: var(--primary-color);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 15px;
+  font-size: 2rem; /* emoji size */
+}
+
+.feature-card h4 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: var(--text-dark);
+}
+
+.feature-card p {
+  color: var(--text-gray);
+  font-size: 0.95rem;
+}
+
+/* --- 3. Newsletter Section --- */
+.newsletter-section {
+  margin-top: 60px;
+}
+
+.newsletter-content {
+  background-color: #ffffff;
+  padding: 40px 30px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 40px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.newsletter-image {
+  max-width: 280px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.newsletter-form-container {
+  text-align: left;
+  max-width: 500px;
+}
+
+.newsletter-form-container h3 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+}
+
+.newsletter-form-container p {
+  color: var(--text-gray);
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+/* Email + button */
+.input-group {
+  display: flex;
+  width: 100%;
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.input-group input {
+  flex-grow: 1;
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  border-right: none;
+  outline: none;
+  font-size: 0.95rem;
+}
+
+.input-group input::placeholder {
+  color: #b3b3b3;
+}
+
+.subscribe-btn {
+  background-color: var(--primary-color);
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.3px;
+  transition: background-color 0.3s;
+}
+
+.subscribe-btn:hover {
+  background-color: #a30000;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 900px) {
+  .intro-title {
+    font-size: 2.3rem;
+  }
+
+  .section-title {
+    font-size: 2.1rem;
+    margin-bottom: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .newsletter-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .newsletter-image {
+    max-width: 60%;
+  }
+
+  .newsletter-form-container {
+    text-align: center;
+  }
+
+  .input-group {
+    flex-direction: column;
+    box-shadow: none;
+  }
+
+  .input-group input {
+    border-right: 1px solid #ddd;
+    border-bottom: none;
+    margin-bottom: 10px;
+  }
+
+  .subscribe-btn {
+    width: 100%;
+    border-radius: 5px;
+  }
+}
